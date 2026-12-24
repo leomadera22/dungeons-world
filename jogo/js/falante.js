@@ -4,7 +4,7 @@ import{som}from'./som.js';
 /* Voz de combate. Usa o pacote de falas da voz escolhida (vozes.js) e aqui fica quando cada uma sai:
    golpe, golpe final, dano, esquiva, poder, voo e parada. Fala mais importante corta a menos importante,
    nunca repete a mesma duas vezes seguidas e um grito não atropela o outro. */
-const TIPO={parada:[0,/^p/,.28],esquiva:[2,/^e/,.28],voo:[1,/^v/,.28],golpe:[1,/^a/,.25],fim:[3,/^f/,.29],dano:[4,/^d/,.28],poder:[5,/^u1/,.30],lua:[5,/^u2/,.31]};
+const TIPO={parada:[0,/^p/,.28],esquiva:[2,/^e/,.28],voo:[1,/^v/,.28],golpe:[1,/^a/,.25],fim:[3,/^f/,.29],dano:[4,/^d/,.28],poder:[5,/^u1/,.30],lua:[5,/^u2/,.31],depois:[5,/^u3/,.31]};
 export class Falante{
  constructor(){this.usa();this.ult={};this.fila=[];this.livre=0;this.t=0;this.quieto=0}
  usa(){if(this.a)this.cala();this.id=voz.v.id+'-golpes';this.f=voz.v.f}

@@ -24,7 +24,7 @@ export const DANO={corte:58,fim:1.5,lua:1800,raio:3.4,trava:.38},MAXIMO=.14;
 // até que ponto da cena da suprema os dois assistem, no tempo do movimento. O que falta depois disso é o tempo de reagir
 export const VISTA={morgana:3,kael:2.4};
 // o Kael bate mais leve por corte, e o resto vem do sangue: gota por ferida e a Hemorragia
-export const PELE={morgana:1,kael:.95},SANGUE={gota:3,hemo:220};
+export const PELE={morgana:1,kael:.95,ronin:1},SANGUE={gota:3,hemo:220};
 const QUEM=h=>h==='kael'?'kael':'morgana',LAMINAS=h=>ARMAS[HEROIS[h].arma];
 const giro=(v,a)=>V(v.x*Math.cos(a)+v.z*Math.sin(a),v.y,v.z*Math.cos(a)-v.x*Math.sin(a)),dif=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 /* ---------- a sala ---------- */
@@ -45,7 +45,7 @@ export class Rede{
 /* ---------- o personagem do outro lado ---------- */
 // por fora ela responde como o boneco (g, bate, passo…), então mira, câmera e números valem para os dois
 class Amiga{
- static async faz(j,vs,id='morgana'){const a=new Amiga;a.j=j;a.vs=vs;const h=a.h=await fazHeroi(id),grupo=a.grupo=new T.Group;j.cena.add(grupo);const fx=a.fx=new Efeitos(grupo,j.cam,.36*(j.calmo?.5:1));h.P=PODERES[id];fx.rubro=id=='kael';fx.pisada=j.fx.pisada;fx.aura.rit=j.fx.aura.rit;
+ static async faz(j,vs,id='morgana'){const a=new Amiga;a.j=j;a.vs=vs;const h=a.h=await fazHeroi(id),grupo=a.grupo=new T.Group;j.cena.add(grupo);const fx=a.fx=new Efeitos(grupo,j.cam,.36*(j.calmo?.5:1));h.P=PODERES[id];fx.paleta(id);fx.pisada=j.fx.pisada;fx.aura.rit=j.fx.aura.rit;
   grupo.add(h.raiz);for(const p of h.panos)if(p.malha.parent!=null&&!a.dentro(p.malha,h.raiz))grupo.add(p.malha);marcaCorpo(h.raiz);for(const p of h.panos)marcaCorpo(p.malha);silhueta(h.raiz);for(const p of h.panos)silhueta(p.malha);
   a.gu=new Guarda(fx,MATIZ).veste(h.raiz);for(const p of h.panos)a.gu.veste(p.malha);a.arma(id=='kael'?0:3);h.raiz.traverse(o=>{if(o.isMesh)o.receiveShadow=false});
   // sumir vale para o corpo, os panos e os efeitos de uma vez

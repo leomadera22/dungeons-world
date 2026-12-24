@@ -40,10 +40,10 @@ varying vec3 n;varying vec3 q;varying vec3 o;void main(){
 #include <begin_vertex>
 #include <skinning_vertex>
 vec4 w=modelMatrix*vec4(transformed,1.);o=w.xyz;vec4 m=viewMatrix*w;q=m.xyz;n=normalize(mat3(viewMatrix)*mat3(modelMatrix)*objectNormal);gl_Position=projectionMatrix*m;}`,
- fragmentShader:`varying vec3 n,q,o;uniform float t;uniform vec3 cor;${R3}
-void main(){float f=1.-abs(dot(normalize(n),normalize(-q)));float d=r3(o*vec3(9.,5.,9.)-vec3(0.,t*3.,0.));float v=smoothstep(t*1.1-.15,t*1.1+.15,d)*(1.-t);vec3 c=mix(cor*vec3(.3,.12,.75),mix(cor,vec3(1.),.55),pow(f,2.))*(.22+f*.85);gl_FragColor=vec4(c*v,v*.18);}`};
-export class Vultos{constructor(cena){this.cena=cena;this.l=[];this.m0=new T.ShaderMaterial({...PRE,...VF,uniforms:{t:{value:0},cor:{value:C('#b45cff')}}})}
- tira(h,cor,vida=.5,mae){const g=new T.Group,m=mae?this.m0:this.m0.clone(),sks=new Map,lixo=mae?[]:[m];m.uniforms.cor.value.copy(cor);g.matrixAutoUpdate=false;
+ fragmentShader:`varying vec3 n,q,o;uniform float t;uniform vec3 cor,fu;${R3}
+void main(){float f=1.-abs(dot(normalize(n),normalize(-q)));float d=r3(o*vec3(9.,5.,9.)-vec3(0.,t*3.,0.));float v=smoothstep(t*1.1-.15,t*1.1+.15,d)*(1.-t);vec3 c=mix(fu,mix(cor,vec3(1.),.55),pow(f,2.))*(.22+f*.85);gl_FragColor=vec4(c*v,v*.18);}`};
+export class Vultos{constructor(cena){this.cena=cena;this.l=[];this.m0=new T.ShaderMaterial({...PRE,...VF,uniforms:{t:{value:0},cor:{value:C('#b45cff')},fu:{value:C('#fff')}}})}
+ tira(h,cor,vida=.5,mae){const g=new T.Group,m=mae?this.m0:this.m0.clone(),sks=new Map,lixo=mae?[]:[m];m.uniforms.cor.value.copy(cor);this.tinta?m.uniforms.fu.value.copy(this.tinta).multiplyScalar(.85):m.uniforms.fu.value.setRGB(cor.r*.3,cor.g*.12,cor.b*.75);g.matrixAutoUpdate=false;
   const copia=(x,geo)=>{let o;if(x.isSkinnedMesh){let s=sks.get(x.skeleton);if(!s){x.skeleton.update();s=new T.Skeleton(x.skeleton.bones,x.skeleton.boneInverses);s.boneMatrices.set(x.skeleton.boneMatrices.subarray(0,s.boneMatrices.length));s.computeBoneTexture();s.update=()=>{};sks.set(x.skeleton,s);lixo.push(s)}o=new T.SkinnedMesh(geo,m);o.skeleton=s;o.bindMatrix.copy(x.bindMatrix)}else o=new T.Mesh(geo,m);o.matrixAutoUpdate=false;o.matrix.copy(x.matrixWorld);o.matrixWorldNeedsUpdate=true;o.frustumCulled=false;o.renderOrder=3;g.add(o)};
   h.vrm.scene.traverse(x=>{if(x.isSkinnedMesh&&/SKIN|CLOTH|HAIR/i.test([].concat(x.material)[0].name)&&!/FACE_|EYE/i.test([].concat(x.material)[0].name))copia(x,x.geometry)});
   for(const p of h.panos){const q=p.malha.isMesh?p.malha:p.malha.children[0];if(!q)continue;const G=new T.BufferGeometry,s=q.geometry;G.setAttribute('position',s.attributes.position.clone());G.setAttribute('normal',s.attributes.normal.clone());G.setIndex(s.index);lixo.push(G);copia(q,G)}

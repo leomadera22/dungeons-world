@@ -15,7 +15,7 @@ Em **Jogar**, escolha **1x1 com amigo**. Um cria a sala e manda o código, o out
 
 ## Teclas
 
-Tudo pode ser trocado em Configurações, na aba Controles, inclusive para os botões do mouse. De fábrica: WASD anda, clique ataca, Shift esquiva (segure para voar na foice com a Morgana ou investir com o Kael), F defende enquanto estiver segurado, Espaço pula, R e Q são os ataques especiais, E é a ultimate, V abre o 1x1 com amigo, P trava a câmera no mouse, L pausa, Esc abre as configurações e F11 troca a tela cheia.
+Tudo pode ser trocado em Configurações, na aba Controles, inclusive para os botões do mouse. De fábrica: WASD anda, clique ataca, Shift esquiva (segure para voar na foice com a Morgana, investir com o Kael ou correr com a Tomoe), F defende enquanto estiver segurado, Espaço pula, R e Q são os ataques especiais, E é a ultimate, V abre o 1x1 com amigo, P trava a câmera no mouse, L pausa, Esc abre as configurações e F11 troca a tela cheia.
 
 ## Lançar uma versão
 
@@ -25,7 +25,7 @@ Tudo pode ser trocado em Configurações, na aba Controles, inclusive para os bo
 
 ## Créditos
 
-- Vozes: VOICEVOX (o crédito da voz em uso aparece na tela inicial do jogo)
+- Vozes: VOICEVOX (o crédito da voz em uso aparece na tela inicial do jogo). Tomoe: VOICEVOX:中部つるぎ e VOICEVOX:東北イタコ
 - Modelos 3D: "Darkness Shibu", "Sakurada Fumiriya" e "Vivi", CC0, com roupas e armas feitas para o jogo
 - three.js e three-vrm (MIT), Electron (MIT), PeerJS (MIT)
 - Fontes Barlow, Barlow Condensed e Dela Gothic One (SIL Open Font License 1.1)

@@ -24,6 +24,8 @@ let c,saida,sFx,sVoz,ruido;export const som={mudo:false,v:{geral:1,voz:1,fx:1},
  calaCena(){for(const s of this.longos||[]){s.g.gain.cancelScheduledValues(c.currentTime);s.g.gain.setTargetAtTime(0,c.currentTime,.05);try{s.stop(c.currentTime+.3)}catch{}}},
  aviso(){this.varre(300,5200,.95,.16,{q:1.2,sobe:.85,solta:.03});this.tom('sine',220,1320,.95,.05,{sobe:.8});this.sino([1568,2093],.025,.9)},
  torre(){this.bate(2.6);this.varre(7000,240,.5,.5,{q:.5,sobe:.01});this.varre(900,520,2.85,.15,{q:.6,sobe:.08,solta:.5});this.varre(5200,3400,2.8,.045,{q:2,sobe:.2,solta:.6});for(const[f,v]of[[55,.16],[110.6,.09],[164.8,.05],[330.4,.022]])this.tom('sawtooth',f,f*.985,2.9,v*.55,{sobe:.05});this.sino([523,784,1047,1568],.04,2.4)},
+ // fio da katana: chiado agudo e curto, com um resto de aço
+ lamina(g=1){this.varre(7600,1900,.19,.13*g,{q:1.3,sobe:.006,solta:.15});for(const[f,v]of[[2630,.016],[4180,.01]])this.tom('sine',f*1.02,f,.42,v*g,{sobe:.004})},
  estoura(){this.varre(600,9000,.55,.28,{q:.6,sobe:.02,solta:.3});this.sino([1175,1568,2093,2637,3136],.028,1.6)},
  // metal: parciais desafinadas de lâmina, com um arranco antes
  saca(){this.varre(700,6500,.34,.4,{q:1.6,sobe:.2,solta:.05});for(const[f,v]of[[1244,.07],[1873,.05],[2790,.04],[3912,.028],[5230,.016]])this.tom('sine',f*1.012,f,1.9,v,{em:.2,sobe:.004});this.sopro(.8,.9)},

@@ -28,7 +28,7 @@ kbd{min-width:26px;text-align:center;font:italic 700 14px/1 var(--tit);padding:3
 .acoes button{--p:0;position:relative;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:var(--preto);box-shadow:0 0 0 3px rgba(255,255,255,.9),0 6px 16px rgba(12,4,30,.4);transition:transform .12s,background .15s}
 .acoes button::before{content:"";position:absolute;inset:-3px;border-radius:50%;background:conic-gradient(var(--roxo) calc(var(--p)*360deg),transparent 0);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));mask:radial-gradient(closest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));opacity:0}
 .acoes .ativo{background:#3a0b78}.acoes .ativo::before{opacity:1}
-.acoes button:hover{background:#3a0b78}.acoes button:active{transform:scale(.88);background:var(--roxo)}
+.acoes button.sem{opacity:.36}.acoes button:hover{background:#3a0b78}.acoes button:active{transform:scale(.88);background:var(--roxo)}
 .acoes svg{width:27px;height:27px}.acoes .m{width:74px;height:74px;background:linear-gradient(150deg,var(--roxo),#4a0f9c)}.acoes .m svg{width:35px;height:35px}.acoes .g{width:88px;height:88px}.acoes .g svg{width:42px;height:42px}
 .acoes span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.acoes kbd{position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);white-space:nowrap}
 #dica{position:fixed;left:50%;top:84px;transform:translate(-50%,-14px);display:flex;gap:20px;white-space:nowrap;font-weight:700;font-size:15px;text-shadow:0 0 6px #1a0b33,0 1px 8px #1a0b33;opacity:0;transition:opacity .4s,transform .4s;pointer-events:none}#dica.ve{opacity:1;transform:translate(-50%,0)}#dica kbd{text-shadow:none;margin-right:3px}
@@ -221,3 +221,44 @@ body.kael{--roxo:#e0182f;--fundo:#7a0a18;--lil:#ffb3a8}.kael .rosto{background:l
 /* a altura não muda quando o texto troca, senão a casa foge do clique */
 .instr{min-height:4.5em}
 kbd.sem,#dica>span:has(>kbd.sem:only-of-type){display:none}
+
+/* ---------- Tomoe: papel branco, tinta preta e o carmim do cabelo ----------
+   --roxo aqui é marfim, então tudo que era letra branca em cima do roxo vira letra escura; o carmim (--rubi) marca o detalhe */
+body.ronin{--rubi:#d3142f;--preto:#130d0f;--chumbo:#2a2023;--roxo:#f4ede6;--fundo:#b9aaa2;--lil:#f0cfc8;--mudo:#c4b7b3}
+.ronin #veu{background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(22,9,11,.85) 115%)}
+.ronin :is(.corte:hover,.vai:not(:disabled),.fita span,#ritmo,#fecha:hover,#pausa:hover,#semCena:hover,#pula:hover,#trava[aria-pressed=true],.teclas [aria-pressed=true],#criaSala,#nova.tem button,.acoes button:active){color:var(--preto)}
+.ronin :is(.corte:hover,.teclas [aria-pressed=true]) kbd{background:var(--rubi);color:#fff}
+.ronin :is(.vai:not(:disabled):hover,#criaSala:hover,#entraSala button:hover,#copia:hover,#nova.tem button:hover,#fecha:hover,#pausa:hover){background:var(--rubi);color:#fff}
+.ronin .bonus{background:var(--rubi)}
+/* vida, atributos e réguas: do carmim ao branco */
+.ronin .rosto{background:linear-gradient(160deg,#fff 20%,#c9b6ad)}
+.ronin #hp{background:repeating-linear-gradient(110deg,transparent 0 36px,#130d0f 36px 38px),linear-gradient(90deg,var(--rubi),#f7e4dc 34%,#fff)}.ronin #perda{background:var(--rubi)}
+.ronin .atr i i{background:linear-gradient(90deg,var(--rubi),#fff 78%)}.ronin .atr>i{box-shadow:inset 0 0 0 9px #3b2f32}
+.ronin #barra::-webkit-slider-runnable-track,.ronin .regua::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--roxo) var(--p,0%),#4d4043 var(--p,0%))}.ronin #barra::-moz-range-track,.ronin .regua::-moz-range-track{background:linear-gradient(90deg,var(--roxo) var(--p,0%),#4d4043 var(--p,0%))}
+.ronin #barra::-webkit-slider-thumb,.ronin .regua::-webkit-slider-thumb{background:var(--rubi)}.ronin #barra::-moz-range-thumb,.ronin .regua::-moz-range-thumb{background:var(--rubi)}
+.ronin .chave>i{background:#4d4043}.ronin .chave[aria-checked=true]>i{background:var(--rubi)}
+.ronin .teclas .cfg button.vazia:not(:hover){background:#4d4043;color:#e3d6d0}
+/* botões de golpe */
+.ronin .acoes .ativo,.ronin .acoes button:hover{background:#4a1f26}.ronin .acoes button:active{background:#fff}
+.ronin .acoes .m{background:linear-gradient(150deg,#fff,#d9cac1);color:var(--preto)}.ronin .acoes .m::before{background:conic-gradient(var(--rubi) calc(var(--p)*360deg),transparent 0)}
+.ronin .acoes .m:not(.carrega) kbd{background:var(--rubi);color:#fff}.ronin .acoes .t{background:linear-gradient(150deg,var(--rubi),#5c0814)}
+.ronin .acoes .carga{background:conic-gradient(var(--rubi) calc(var(--c,0)*360deg),rgba(255,255,255,.28) 0)}.ronin .acoes .t.carrega .carga{background:conic-gradient(#fff calc(var(--c,0)*360deg),rgba(255,255,255,.22) 0)}
+.ronin .acoes .carrega{background:var(--preto);color:#fff}
+.ronin .acoes .pronta{color:var(--preto);background:radial-gradient(circle at 34% 28%,#fff 30%,#ffb9b4);box-shadow:0 0 0 3px #fff,0 0 0 7px rgba(211,20,47,.75),0 0 26px rgba(255,240,235,.95);animation-name:prontaT}@keyframes prontaT{to{box-shadow:0 0 0 3px #fff,0 0 0 11px rgba(211,20,47,.35),0 0 36px #fff}}
+.ronin .acoes .voltou{animation-name:voltouT}@keyframes voltouT{40%{transform:scale(1.16);box-shadow:0 0 0 3px #fff,0 0 26px #ff8a90}}
+/* painel e listas */
+.ronin .placa::after{background:radial-gradient(circle,rgba(211,20,47,.42) 1.6px,transparent 2px) 0 0/13px 13px,var(--preto)}
+.ronin .chapa::after{background:linear-gradient(115deg,var(--preto) 42%,transparent 78%),radial-gradient(circle,rgba(211,20,47,.5) 1.6px,transparent 2px) 0 0/13px 13px,var(--preto)}
+.ronin .katakana{-webkit-text-stroke-color:rgba(255,246,240,.5)}
+.ronin .abas button{color:#ddd1cc}.ronin .abas button:not([aria-selected=true]):hover{color:#fff;background:#4a1f26}.ronin .abas [aria-selected=true],.ronin .abas [aria-selected=true]:hover{color:var(--preto);box-shadow:inset 0 -5px var(--rubi)}
+.ronin :is(.trio button,.dupla button,.gr button):not([aria-pressed=true],[aria-current=true]),.ronin .itens button:not([aria-pressed=true]),.ronin .vai:disabled,.ronin .teclas .cfg{background:#30262a}
+.ronin :is(.trio,.gr,.itens,.dupla) button:not([aria-pressed=true],[aria-current=true]):hover,.ronin .teclas .cfg:hover{background:#5b1c27}
+.ronin .dupla button[aria-pressed=true]{color:#fff;background:#30262a}
+.ronin .itens [aria-pressed=true],.ronin .itens [aria-pressed=true]:hover{background:linear-gradient(150deg,#fff,#cdbcb3);box-shadow:inset 0 -5px var(--rubi)}.ronin .itens [aria-pressed=true] svg{color:var(--preto)}.ronin .itens u{background:var(--rubi);color:#fff}
+.ronin .vel [aria-pressed=true]{box-shadow:inset 0 -4px var(--rubi)}
+.ronin .op.quem img{background:linear-gradient(160deg,var(--roxo),#8f7d78)}.ronin .op:focus span{color:#9a1024}
+/* avisos, cenas e números */
+.ronin :is(.nomao,#super p,#lance){box-shadow:inset 0 -6px var(--rubi)}.ronin #sala{box-shadow:inset 6px 0 var(--rubi)}
+.ronin #corta i:nth-child(1){background:var(--rubi)}.ronin #clarao{background:radial-gradient(circle,#fff 0,#fff1ea 45%,var(--rubi) 100%)}
+.ronin #numeros span{-webkit-text-stroke-color:#241014}.ronin #numeros .cr{color:#fff;-webkit-text-stroke-color:#b80f28}.ronin #numeros .fim{color:#fff;-webkit-text-stroke-color:#b80f28}.ronin #numerao{-webkit-text-stroke-color:#7a0d1d}
+body.ronin #fala span,body.ronin #legenda span{color:#ffc9c4}
