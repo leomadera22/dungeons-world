@@ -21,7 +21,7 @@ export class Robo{
  get ligada(){return true}
  poe(){}
  sai(){this.depois.length=0}
- outros(){const vs=this.vs,L=this.L;if(vs.m>this.m){this.m=vs.m;this.p=0}return[{id:'bot',d:Object.assign(this.d,{h:this.h,sg:this.sg.n,q:'eu',m:this.m,k:vs.pronto??-1,p:this.p,vi:L.frac,en:L.energia,n:this.n,s:this.s,t:0,al:this.al??7,x:this.x,z:this.z,a:this.a,vx:0,vz:0,w:this.h=='kael'?0:3,b:++this.b})}]}
+ outros(){const vs=this.vs,L=this.L;if(vs.m>this.m){this.m=vs.m;this.p=0}return[{id:'bot',d:Object.assign(this.d,{h:this.h,sg:this.sg.n,q:'eu',m:this.m,k:vs.pronto??-1,p:this.p,vi:L.frac,en:L.energia,n:this.n,s:this.s,t:0,al:this.al??7,x:this.x,z:this.z,a:this.a,vx:0,vz:0,w:this.h=='morgana'?3:0,b:++this.b})}]}
  zera(){this.stun=0;this.combo=false;this.fuga=null;this.rec={golpeperto:2,golpelonge:1};this.espera=entre(.2,.7);this.visto=0;this.susto=null;this.segura=0;this.seguidos=this.soma=0;this.pegou=false;this.lua=null;this.jaLua=false;this.t0=0;this.vem.set(0,0,0);this.lado=sorte(.5)?1:-1;this.depois.length=0}
  // começo de rodada: canto dele, vida cheia
  rodada(){const vs=this.vs,l=vs.lado,en=vs.rodada?this.L.energia:0;this.L.max=HEROIS[this.h].vida;this.L.renova();this.L.energia=en;this.sg.zera();this.zera();this.x=-l*3.4;this.z=0;this.a=l*Math.PI/2;this.toca('guarda')}
@@ -53,6 +53,8 @@ export class Robo{
   this.fuga=null;if(this.n=='tonto'){this.toca('guarda');return}
   this.olha(dt,l);if(this.susto&&(this.susto-=dt)<=0){this.susto=null;if(this.escapa(yaw,l))return}
   if(this.n=='defesa'){this.vira(yaw,9,dt);this.naDefesa(dt,l,yaw);return}
+  // a Tomoe atravessa o alvo na ultimate: mira nele até o arranque
+  if(this.n=='poder'&&m.passa&&t<3)this.vira(yaw,14,dt);
   // golpe saindo: gruda no alvo igual ao da pessoa, e emenda o próximo na mesma janela
   if(/^golpe/.test(this.n)){const g=m.golpe??m.evs.findLast(q=>q[1]=='corte')?.[0]??.4;if(t<g*.7)this.vira(yaw,m.passa?46:12,dt);if(j.motor.nome=='esquiva')this.parou=this.largou=true;if(!m.fica&&!this.largou&&t>.05&&t<g&&l>1.55&&l<4.5&&Math.abs(dif(yaw,this.a))<1.2){const k=(l-1.55)/l*(1-Math.exp(-dt*13));this.x+=dx*k;this.z+=dz*k}
    const C=this.vs.A.h.combos;for(const k in C){const i=C[k].indexOf(this.n);if(i<0||t<m.liga)continue;if(i<C[k].length-1&&!this.parou){if(l<4.4&&sorte(this.c.emenda+(this.pegou?.15:-.12))){this.golpe(C[k][i+1],l,yaw);return}this.parou=true}}
@@ -71,7 +73,7 @@ export class Robo{
   if(sorte(dt*.5))this.lado*=-1;const q=l<2.6?yaw+Math.PI-this.lado*.9:l>5?yaw+this.lado*.5:yaw+this.lado*1.45;if(this.n!='correr'&&this.n!='andar'){this.toca(l<3.4?'correr':'andar')}this.vira(q,8,dt)}
  decide(dt,l,yaw){const r=R(),c=this.c,D=this.rec,K=this.vs.A.h.combos;
   if(this.L.pronta&&l<8.5&&sorte(dt*4)){this.L.gasta();this.a=yaw;this.toca('poder');this.espera=.4;return}
-  if(l<(this.h=='kael'?2.5:2.7)){this.a=yaw;/* a pessoa está atrás da guarda: levanta a dele um instante e quebra a dela */if(j0(this)&&this.vs.j.motor.nome=='defesa'&&sorte(c.defende)){this.defende(.05);return}if(!D.golpeperto&&r<.3){D.golpeperto=RECARGA.golpeperto*1.3;this.golpe('golpeperto',l,yaw)}else if(r<.45){this.toca('pular')}else if(r<.51&&j0(this))this.defende(entre(.25,.6));else this.golpe(K.chao[0],l,yaw);this.espera=0;return}
+  if(l<({kael:2.5,ronin:2.4}[this.h]??2.7)){this.a=yaw;/* a pessoa está atrás da guarda: levanta a dele um instante e quebra a dela */if(j0(this)&&this.vs.j.motor.nome=='defesa'&&sorte(c.defende)){this.defende(.05);return}if(!D.golpeperto&&r<.3){D.golpeperto=RECARGA.golpeperto*1.3;this.golpe('golpeperto',l,yaw)}else if(r<.45){this.toca('pular')}else if(r<.51&&j0(this))this.defende(entre(.25,.6));else this.golpe(K.chao[0],l,yaw);this.espera=0;return}
   if(this.pensa==null||(this.pensa-=dt)<=0){this.pensa=entre(.35,.8);
    if(l>4&&l<11&&!D.golpelonge&&r<.45){D.golpelonge=RECARGA.golpelonge*1.35;this.a=yaw;this.golpe('golpelonge',l,yaw);return}
    if(l<6.5&&!D.golpeperto&&r<.25){D.golpeperto=RECARGA.golpeperto*1.3;this.a=yaw;this.golpe('golpeperto',l,yaw);return}

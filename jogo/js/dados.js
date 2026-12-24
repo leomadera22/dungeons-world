@@ -10,7 +10,7 @@ export const HEROIS={
 // quem dá para jogar hoje, na ordem em que aparece
 export const JOGAVEIS=['morgana','kael','ronin'];
 // quem o bot do 1x1 sabe jogar
-export const RIVAIS=['morgana','kael'];
+export const RIVAIS=['morgana','kael','ronin'];
 export const ORDEM=Object.keys(HEROIS);
 export const TIPO={espada:'Espada',espadao:'Espadão',cajado:'Cajado',arco:'Arco',katana:'Katana',foice:'Foice',montante:'Montante'};
 export const COMBO={espada:[['corte1',1.9],['corte2',1.9],['estoca',2.2]],espadao:[['pesado1',1.35],['pesado2',1.6],['giro',1.9]],katana:[['corte2',2.2],['corte1',2.2],['giro',2.7]],cajado:[['magia1',1.6],['magia1',1.6],['magia2',2.1]],foice:[['pesado1',1.5],['giro',2.2],['pesado2',1.7]],arco:[['atirar',1.7]]};

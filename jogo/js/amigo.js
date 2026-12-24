@@ -4,7 +4,7 @@ import{fazHeroi}from'./heroi.js';
 import{Efeitos}from'./efeitos.js';
 import{marcaCorpo}from'./brilho.js';
 import{silhueta}from'./torre.js';
-import{PODERES}from'./jogo.js';import{HEROIS}from'./dados.js';import{Sangria,SANGRIA}from'./sangria.js';import{hemorragia,pinga,muralha,zonzo}from'./sangue.js';
+import{PODERES}from'./jogo.js';import{HEROIS,JOGAVEIS}from'./dados.js';import{passoRaposa}from'./aco.js';import{Sangria,SANGRIA}from'./sangria.js';import{hemorragia,pinga,muralha,zonzo}from'./sangue.js';
 import{corpo,borboletas}from'./magia.js';
 import{Guarda}from'./guarda.js';
 import{Duelo}from'./rival.js';
@@ -22,15 +22,15 @@ const VALE=new Set(['guarda','vitrine','andar','correr','parar','pular','esquiva
 export const RITMO=.55;
 export const DANO={corte:58,fim:1.5,lua:1800,raio:3.4,trava:.38},MAXIMO=.14;
 // até que ponto da cena da suprema os dois assistem, no tempo do movimento. O que falta depois disso é o tempo de reagir
-export const VISTA={morgana:3,kael:2.4};
+export const VISTA={morgana:3,kael:2.4,ronin:2.62};
 // o Kael bate mais leve por corte, e o resto vem do sangue: gota por ferida e a Hemorragia
 export const PELE={morgana:1,kael:.95,ronin:1},SANGUE={gota:3,hemo:220};
-const QUEM=h=>h==='kael'?'kael':'morgana',LAMINAS=h=>ARMAS[HEROIS[h].arma];
+const QUEM=h=>JOGAVEIS.includes(h)?h:'morgana',LAMINAS=h=>ARMAS[HEROIS[h].arma];
 const giro=(v,a)=>V(v.x*Math.cos(a)+v.z*Math.sin(a),v.y,v.z*Math.cos(a)-v.x*Math.sin(a)),dif=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 /* ---------- a sala ---------- */
 const num=(v,a,b,d=0)=>typeof v=='number'&&Number.isFinite(v)?Math.min(b,Math.max(a,v)):d;
 // o que chega vem de outra página: tudo é conferido e limitado antes de usar
-export const le=d=>{if(!d||typeof d!='object'||d.v!==4)return null;const h=QUEM(d.h);const n=k=>num(d[k],-30,30);return{h,sg:num(d.sg,0,SANGRIA.max)|0,q:typeof d.q=='string'?d.q.slice(0,64):'',m:num(d.m,0,999)|0,k:num(d.k,-1,99)|0,p:num(d.p,0,PRECISA)|0,vi:num(d.vi,0,1,1),en:num(d.en,0,1),n:VALE.has(d.n)?d.n:'guarda',s:num(d.s,0,1e9)|0,t:num(d.t,0,60),al:num(d.al,2,10,7),x:n('x'),z:n('z'),a:num(d.a,-1e4,1e4),vx:n('vx'),vz:n('vz'),w:num(d.w,0,LAMINAS(h).length-1)|0,b:num(d.b,0,1e9),
+export const le=d=>{if(!d||typeof d!='object'||d.v!==5)return null;const h=QUEM(d.h);const n=k=>num(d[k],-30,30);return{h,sg:num(d.sg,0,SANGRIA.max)|0,q:typeof d.q=='string'?d.q.slice(0,64):'',m:num(d.m,0,999)|0,k:num(d.k,-1,99)|0,p:num(d.p,0,PRECISA)|0,vi:num(d.vi,0,1,1),en:num(d.en,0,1),n:VALE.has(d.n)?d.n:'guarda',s:num(d.s,0,1e9)|0,t:num(d.t,0,60),al:num(d.al,2,10,7),x:n('x'),z:n('z'),a:num(d.a,-1e4,1e4),vx:n('vx'),vz:n('vz'),w:num(d.w,0,LAMINAS(h).length-1)|0,b:num(d.b,0,1e9),
  r:(Array.isArray(d.r)?d.r:[]).slice(0,8).filter(Array.isArray).map(r=>[num(r[0],0,1e9)|0,num(r[1],0,20000)|0,num(r[2],0,7)|0,num(r[3],0,1)|0])}};
 export class Rede{
  constructor(){this.ps=[];this.morta=false}
@@ -47,7 +47,7 @@ export class Rede{
 class Amiga{
  static async faz(j,vs,id='morgana'){const a=new Amiga;a.j=j;a.vs=vs;const h=a.h=await fazHeroi(id),grupo=a.grupo=new T.Group;j.cena.add(grupo);const fx=a.fx=new Efeitos(grupo,j.cam,.36*(j.calmo?.5:1));h.P=PODERES[id];fx.paleta(id);fx.pisada=j.fx.pisada;fx.aura.rit=j.fx.aura.rit;
   grupo.add(h.raiz);for(const p of h.panos)if(p.malha.parent!=null&&!a.dentro(p.malha,h.raiz))grupo.add(p.malha);marcaCorpo(h.raiz);for(const p of h.panos)marcaCorpo(p.malha);silhueta(h.raiz);for(const p of h.panos)silhueta(p.malha);
-  a.gu=new Guarda(fx,MATIZ).veste(h.raiz);for(const p of h.panos)a.gu.veste(p.malha);a.arma(id=='kael'?0:3);h.raiz.traverse(o=>{if(o.isMesh)o.receiveShadow=false});
+  a.gu=new Guarda(fx,MATIZ).veste(h.raiz);for(const p of h.panos)a.gu.veste(p.malha);a.arma(id=='morgana'?3:0);fx.semPenas=h.tipoArma=='katana';h.raiz.traverse(o=>{if(o.isMesh)o.receiveShadow=false});
   // sumir vale para o corpo, os panos e os efeitos de uma vez
   const g=a.g=h.raiz;let vis=true;Object.defineProperty(g,'visible',{get:()=>vis,set:v=>{vis=v;grupo.visible=v},configurable:true});
   a.v=V();a.vc=V();a.va=a.vang=a.alto=a.ang=a.torce=a.vsq=0;a.guia={alto:0};a.vy=[0,0];a.mx=[0,0];a.mz=[0,0];
@@ -57,7 +57,7 @@ class Amiga{
   h.aoEvento=(n,o,q)=>{if(n=='eclipse')vs.tLua=ESTOURO;/* para onde ela mirou, direto da rede: o corpo daqui ainda pode estar virando */s.rumoVem=vs.dele?.a;s.evento(n,o,q)};h.move('guarda');h.passo(1/60);h.solta();
   g.visible=true;await j.prepara(grupo).catch(()=>{});g.visible=false;return a}
  dentro(o,r){for(;o;o=o.parent)if(o==r)return true;return false}
- arma(i){if(this.iArma===i)return;this.iArma=i;const h=this.h;h.arma(HEROIS[h.id].arma,i);if(this.ouro)h.infoArma={...h.infoArma,cor:OURO,...(h.infoArma.fora?{fora:'#ff7a1e'}:{})};marcaCorpo(h.gArma);h.passo(0)}
+ arma(i){if(this.iArma===i)return;this.iArma=i;const h=this.h;h.arma(HEROIS[h.id].arma,i);if(this.ouro)h.infoArma={...h.infoArma,cor:OURO,...(h.infoArma.fora?{fora:'#ff7a1e'}:{}),...(h.infoArma.tinta?{tinta:'#e8720c'}:{})};marcaCorpo(h.gArma);h.passo(0)}
  // só fica dourado quando os dois jogam com o mesmo personagem; senão cada um luta com as próprias cores
  cores(ouro){if(this.ouro===ouro)return;this.ouro=ouro;this.gu.mt.value=ouro?MATIZ:0;const i=this.iArma;this.iArma=null;this.arma(i??0)}
  bate(dir,f=1){this.h.impulso?.(-.35*f)}
@@ -73,7 +73,7 @@ class Amiga{
   const av=bot?0:Math.min(id+.03,.16),tx=d.x+d.vx*av,tz=d.z+d.vz*av,w=Math.hypot(tx-g.position.x,tz-g.position.z)>2.6||bot?60:20;g.position.x=mola(this.mx,tx,w,dt);g.position.z=mola(this.mz,tz,w,dt);const q=[-dif(d.a,g.rotation.y),this.vy[1]],r0=g.rotation.y;mola(q,0,26,dt);g.rotation.y=r0+q[0]+dif(d.a,r0);this.vy[1]=q[1];m.vira=q[1];const ve=po&&this.vs.vista&&!this.j.calmo;if(po){h.olhos=ve?h.P.olhosPoder(m.t):0;if(ve){h.alvoRosto=h.P.rostoPoder(m.t);h.tEmo=.2;h.pisca=Math.max(h.pisca,.3)}}
   h.passo(dm,ve?this.j.cam:null);if(m.nome=='tonto')zonzo(fx,h,dt);if(bot)this.vs.rede.andou(m.desloca);g.updateMatrixWorld(true);if(m.nome=='golpelonge')this.serra(dt);if(s.sulcos.length)s.corre(dt);
   if(s.passos.length)for(const o of s.passos.splice(0)){const q=giro(V(o.x,0,o.z+.05),g.rotation.y).add(g.position),f=o.v<0?1:clamp(.72+o.v*.075,.72,1.15);fx.pisa(q,g.rotation.y+(o.g||0)*Math.PI/180*.4,f)}
-  const vis=!(h.vulto>0);h.vrm.scene.visible=vis;for(const p of h.panos)p.malha.visible=vis;fx.rastro(h,dt);fx.vive(h,dt);fx.voo(h,dt,m.nome=='disparada'||m.nome=='montar'&&m.t>.22||m.nome=='descer'&&m.t<.15);fx.passo(dt,this.j.cam)}
+  const vis=!(h.vulto>0);h.vrm.scene.visible=vis;for(const p of h.panos)p.malha.visible=vis;fx.rastro(h,dt);fx.vive(h,dt);if(h.id=='ronin'&&(m.nome=='disparada'||m.nome=='montar'&&m.t>.22))passoRaposa(fx,h,dt,true);fx.voo(h,dt,m.nome=='disparada'||m.nome=='montar'&&m.t>.22||m.nome=='descer'&&m.t<.15);fx.passo(dt,this.j.cam)}
  // a foice dela voando: aqui o alvo sou eu
  serra(dt){const m=this.h.motor,s=this.s;if(!(m.solta>.6))return;const p=this.h.gArma.getWorldPosition(this.pf??=V()),e=this.j.h.raiz.position;this.fx.serra(p,dt,this.h);if((s.ts-=dt)>0||s.serras>5)return;if(Math.hypot(e.x-p.x,e.z-p.z)<1.55){s.ts=.082;s.serras++;s.acerta(9,s.serras>5?1:.62,false,false,p)}}
 }
@@ -105,7 +105,7 @@ export class Versus extends Duelo{
   if((this.tEnvio-=dt)<=0){this.tEnvio=this.par?ENVIO:.5;this.envia()}}
  recebeRede(d){this.dele=d;const q=this.res2;for(const r of d.r)if(r[0]>this.vistos){this.vistos=r[0];if(this.on)this.contou(r)}if(d.m==this.m){this.p2=d.p;if(this.est!='conta')this.ele.vida=d.vi*this.ele.max;this.sgDele=d.sg;this.ele.energia=d.en}}
  envia(){const j=this.j,p=j.h.raiz.position,m=j.motor,f=(v,k=1e3)=>Math.round(v*k)/k;const d=this.par&&this.on?{n:VALE.has(m.nome)?m.nome:'guarda',s:this.seq,t:f(m.m.laco?m.t%m.m.dur:m.t),al:f(m.alcance??7,10),x:f(p.x),z:f(p.z),a:f(j.h.raiz.rotation.y),vx:f(this.vx||0,100),vz:f(this.vz||0,100),vi:f(this.ela.frac,1e4),en:f(this.ela.energia,100),r:this.res}:{n:'guarda',s:this.seq,t:0};
-  this.rede.poe({v:4,h:j.h.id,sg:this.sg.n,q:this.par||this.quer||'',m:this.m,k:this.pronto??-1,p:this.p,w:Math.max(0,LAMINAS(j.h.id).findIndex(a=>a.nome==j.h.infoArma?.nome)),b:f(this.relogio),...d})}
+  this.rede.poe({v:5,h:j.h.id,sg:this.sg.n,q:this.par||this.quer||'',m:this.m,k:this.pronto??-1,p:this.p,w:Math.max(0,LAMINAS(j.h.id).findIndex(a=>a.nome==j.h.infoArma?.nome)),b:f(this.relogio),...d})}
  /* ---------- rodadas ---------- */
  juiz(dt){const j=this.j,d=this.dele;
   if(this.est=='conta'){const k=this.p+(d.m==this.m?d.p:0);if(k!=this.rodada){this.rodada=k;this.pronto=k;this.arruma()}const ok=d.m==this.m&&d.k==k;if(!ok){this.falta=3;this.tE=0;return}const n=Math.ceil(3-this.tE);if(n!=this.falta&&n>0){this.ao?.('numero',n);som.sino([523],.05,.6)}this.falta=n;if(n<=0){j.preso=false;this.fim=null;this.ela.livre=.4;this.dur=0;som.bate(1.4);som.sino([523,784,1047],.05,1);this.muda('luta');this.ao?.('numero',0)}}

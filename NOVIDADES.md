@@ -1,9 +1,12 @@
-## Ajustes da luta
+## Personagem nova: Tomoe, a Raposa sem Senhor
 
-- **Kael não se cura mais:** a Hemorragia continua causando dano, mas não devolve vida para ele.
-- **Quebra-guarda:** com a sua defesa levantada, clique para atacar e quebre a guarda do adversário na hora. O golpe é novo e vale para a Morgana e para o Kael. Dá para esquivar dele ou defender no instante certo.
-- **Esquiva à vontade:** apertar Shift não gasta mais carga à toa. A carga só sai quando a esquiva tira você de um golpe ou de um combo. Sem carga você ainda corre com ela, mas não escapa do dano.
-- O bot segue as mesmas regras.
+Samurai de katana, criada por Brzenit. Escolha em **Personagens > Tomoe**.
+
+- **Combate:** combo no chão, no ar e na esquiva, defesa, quebra-guarda e dois ataques especiais, Vento Cortante e Retorno da Andorinha.
+- **Ultimate, Um Só Corte:** o sol vermelho sobe atrás dela e, quando você percebe, ela já passou.
+- **Corrida:** segure Shift para correr feito raposa.
+- **Três katanas**, duas vozes em japonês, cena de chegada e trono.
+- **1x1 com amigo e contra bot:** dá para jogar com ela e lutar contra ela.
 
 Para jogar o 1x1 com um amigo, os dois precisam estar na mesma versão.
 
