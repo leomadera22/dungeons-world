@@ -144,7 +144,7 @@ kbd{min-width:26px;text-align:center;font:italic 700 14px/1 var(--tit);padding:3
 .liso{min-height:44px;padding:0 6px;background:none;border:0;color:#e6daf4;font:700 17px/1 inherit;font-family:inherit;text-decoration:underline;text-underline-offset:5px;cursor:pointer}.liso:hover{color:#fff}
 .menu #lance,.menu #dor,.cine #dor,.super #rival{opacity:0}.duelo #dica{display:none}
 @media(prefers-reduced-motion:reduce){#lance,#lance.ve{transition:opacity .15s;transform:none}#fimluta h2{animation:none}#dor{background:radial-gradient(ellipse at center,transparent 62%,rgba(214,22,58,.4))}}
-.lento:not(.quadro2) #tela{filter:saturate(.5) contrast(1.14)}.trio.quatro{grid-template-columns:repeat(4,1fr)}.trio.quatro button{padding:4px 6px}
+.lento:not(.quadro2,.magro) #tela{filter:saturate(.5) contrast(1.14)}.trio.quatro{grid-template-columns:repeat(4,1fr)}.trio.quatro button{padding:4px 6px}
 #numeros .arm{font-size:26px;color:#ff9a8a;-webkit-text-stroke-color:#4a0710}#numeros .arm small{display:block;font-size:17px;text-align:center;margin-top:2px}#numeros .imune{font-size:36px;color:#9fdcff;-webkit-text-stroke-color:#062a5e}.auras .v{color:#ff7a6b}.auras .a{color:#7cc4ff}
 #rival .carga{height:7px;margin:4px 8px 0 0;width:62%;background:rgba(12,8,18,.82);clip-path:polygon(4px 0,100% 0,calc(100% - 4px) 100%,0 100%)}#rival .carga i{display:block;height:100%;width:0;background:#4d9bff}#rival .carga.cheia i{background:#d6ebff}
 #super.dele p{box-shadow:inset 0 -6px #ff8a2a}#super.dele span{color:#ffc58f}

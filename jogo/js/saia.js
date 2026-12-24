@@ -55,7 +55,7 @@ export class Saia{
   if(this.novo||!this.ant||qp.distanceTo(this.ant)>1.2){p.set(al);o.set(al);this.novo=false;for(const w of this.cola)w.fill(0);for(const l of this.pernas){l.uq=l.uco=null;l.aq=l.nq.clone();l.aqc=l.nc.clone();l.aco=l.co.clone();l.ajo=l.jo.clone();l.ape=l.pe.clone()}(this.ant??=V()).copy(qp);(this.antq??=new T.Quaternion).copy(q1);this.alA=al.slice();this.desenha();return}
   // acompanha boa parte do deslocamento e do giro do corpo: sobra só o atraso bonito
   {const kd=.86,kg=.72;q2.copy(this.antq).invert().premultiply(q1);const qg=new T.Quaternion().slerp(q2,kg),dx=(qp.x-this.ant.x)*kd,dy=(qp.y-this.ant.y)*.95,dz=(qp.z-this.ant.z)*kd;for(const X of[p,o])for(let i=PRESO*M;i<N;i++){const j=i*3;a.set(X[j]-this.ant.x,X[j+1]-this.ant.y,X[j+2]-this.ant.z).applyQuaternion(qg);X[j]=a.x+this.ant.x+dx;X[j+1]=a.y+this.ant.y+dy;X[j+2]=a.z+this.ant.z+dz}}
-  const n=Math.max(1,Math.min(5,Math.ceil(dt*100))),hh=dt/n,am=Math.pow(.93,dt*60/n),ar=h.ar,va=ar?Math.min(9,Math.hypot(ar.x,ar.z)):0;
+  const n=Math.max(1,Math.min(3,Math.ceil(dt*85))),hh=dt/n,am=Math.pow(.93,dt*60/n),ar=h.ar,va=ar?Math.min(9,Math.hypot(ar.x,ar.z)):0;
   for(let e=1;e<=n;e++){const f=e/n;
    for(let i=PRESO*M;i<N;i++){const j=i*3,v=(i/M|0)/(K-1),ond=Math.sin(t*9.5-v*4+(i%M)*.5)*.5+.5,w=v*(va*(.25+.45*ond));const ax=(ar?-ar.x*.2:0)*w+Math.sin(t*1.4+i%M*.2)*.35*v,az=(ar?-ar.z*.2:0)*w+Math.cos(t*1.1+i%M*.16)*.3*v,ay=-9.4+w*.3;
     const x=p[j],y=p[j+1],z=p[j+2],g=.055*(1-v)*(1-v)+.012+(this.toca[i]?0:Math.min(.11,Math.max(0,y-al[j+1]-.05)*.9));p[j]=x+(x-o[j])*am+ax*hh*hh+(al[j]-x)*g;p[j+1]=y+(y-o[j+1])*am+ay*hh*hh+(al[j+1]-y)*g*.8;p[j+2]=z+(z-o[j+2])*am+az*hh*hh+(al[j+2]-z)*g;o[j]=x;o[j+1]=y;o[j+2]=z}

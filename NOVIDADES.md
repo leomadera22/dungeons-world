@@ -1,12 +1,14 @@
-## Personagem nova: Tomoe, a Raposa sem Senhor
+## Jogo bem mais leve
 
-Samurai de katana, criada por Brzenit. Escolha em **Personagens > Tomoe**.
+Esta versão é só desempenho. O visual e as regras são os mesmos.
 
-- **Combate:** combo no chão, no ar e na esquiva, defesa, quebra-guarda e dois ataques especiais, Vento Cortante e Retorno da Andorinha.
-- **Ultimate, Um Só Corte:** o sol vermelho sobe atrás dela e, quando você percebe, ela já passou.
-- **Corrida:** segure Shift para correr feito raposa.
-- **Três katanas**, duas vozes em japonês, cena de chegada e trono.
-- **1x1 com amigo e contra bot:** dá para jogar com ela e lutar contra ela.
+- **Luta 1x1 e contra bot:** o jogo desenha quase metade do que desenhava. A grama que fica atrás da câmera e as partes escondidas da armadura não gastam mais a placa de vídeo.
+- **Fim dos trancos no primeiro golpe:** os efeitos do rival agora são preparados na espera, antes da luta começar.
+- **Contra-ataque no espantalho:** ficou mais leve.
+- **Quando o FPS cai, ele não afunda mais:** o jogo parava de acompanhar porque repetia contas da luta a cada quadro.
+- **Qualidade Automática mais esperta:** ajusta em poucos segundos ao seu computador e não fica subindo e descendo.
+
+Ainda pesado? Em **Configurações**, escolha a qualidade **Leve** e ligue **Mostrar quadros por segundo**.
 
 Para jogar o 1x1 com um amigo, os dois precisam estar na mesma versão.
 

@@ -55,7 +55,12 @@ class Amiga{
   const s=a.s=Object.create(j);Object.assign(s,{h,fx,calmo:true,boneco:{g:{position:null,visible:true},v:vs.vem,vc:V(),bate(){},va:0,alto:0,vang:0},P:h.P,coroa:new h.P.Cena(fx),sulcos:[],rumoVem:null,duelo:{viva:true,on:true,rede:false,sinal:0,get guardaDele(){return vs.escapa?2:j.guardaDela},bateu:()=>0},aoDano:null,aoEvento:null,passos:[],serras:0,ts:0,vel:1,mudoEv:false,pesa:0,noPoder:false});
   s.acerta=(alc,f,fim,ultimo,de)=>{/* quem esquivou da passada não leva os cortes que vêm depois */if(de&&de===s.p0&&vs.escapa)s.marcado=false;if(!fim)vs.recebe(alc,f,ultimo,de)};fx.estouro=()=>vs.caiuLua();
   h.aoEvento=(n,o,q)=>{if(n=='eclipse')vs.tLua=ESTOURO;/* para onde ela mirou, direto da rede: o corpo daqui ainda pode estar virando */s.rumoVem=vs.dele?.a;s.evento(n,o,q)};h.move('guarda');h.passo(1/60);h.solta();
-  g.visible=true;await j.prepara(grupo).catch(()=>{});g.visible=false;return a}
+  /* tudo o que ele pode soltar é montado agora, atrás da espera: montar no meio da luta era o que dava tranco a cada golpe */
+  const E=fx.ensaio(h),G=new T.Group,co=s.coroa.o,vc=co?.visible;for(const o of E)G.add(o);grupo.add(G);if(co)co.visible=true;for(const q of[...fx.ra,...fx.voa]){q.g.setDrawRange(0,6);q.o.visible=true}fx.lascas.o.visible=a.gu.h.visible=true;fx.vive(h,.016);
+  g.visible=true;await j.prepara(grupo).catch(()=>{});
+  // e um desenho pequeno, para as formas e texturas já ficarem na placa
+  try{const r=j.r,rt=r.getRenderTarget(),L=j.cam.layers.mask;r.setRenderTarget(j.brilho.rt.at(-1));j.cam.layers.enableAll();r.render(j.cena,j.cam);j.cam.layers.mask=L;r.setRenderTarget(rt)}catch(e){console.error(e)}
+  if(co)co.visible=vc;for(const q of[...fx.ra,...fx.voa])q.o.visible=false;a.gu.h.visible=false;G.removeFromParent();fx.limpa();g.visible=false;return a}
  dentro(o,r){for(;o;o=o.parent)if(o==r)return true;return false}
  arma(i){if(this.iArma===i)return;this.iArma=i;const h=this.h;h.arma(HEROIS[h.id].arma,i);if(this.ouro)h.infoArma={...h.infoArma,cor:OURO,...(h.infoArma.fora?{fora:'#ff7a1e'}:{}),...(h.infoArma.tinta?{tinta:'#e8720c'}:{})};marcaCorpo(h.gArma);h.passo(0)}
  // só fica dourado quando os dois jogam com o mesmo personagem; senão cada um luta com as próprias cores

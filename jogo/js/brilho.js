@@ -3,7 +3,7 @@ import * as T from 'three';
    então a luz vaza bonito em volta da foice sem lavar o céu nem a roupa. No fim entram as linhas de velocidade. */
 const VS='varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}';
 const CIMA='uniform sampler2D a,b;uniform vec2 p;varying vec2 v;';
-export const marcaFx=o=>{o.traverse(x=>x.layers.enable(1));return o},marcaCorpo=o=>o.traverse(x=>{if(x.isMesh&&![].concat(x.material).every(m=>m.isOutline))x.layers.enable(2)});
+export const marcaFx=o=>{o.traverse(x=>x.layers.enable(1));return o},marcaCorpo=o=>o.traverse(x=>{if(x.isMesh&&!x.userData.semCorpo&&![].concat(x.material).every(m=>m.isOutline))x.layers.enable(2)});
 export class Brilho{
  constructor(r,fraco){this.r=r;this.div=fraco?5:4;this.n=fraco?4:5;this.forca=1;this.linhas=0;this.som=0;this.corte=-1;this.faixa=-1;this.rt=[];this.up=[];
   this.q=new T.Mesh(new T.PlaneGeometry(2,2));this.q.frustumCulled=false;this.c=new T.OrthographicCamera(-1,1,1,-1,0,1);this.s=new T.Scene;this.s.add(this.q);

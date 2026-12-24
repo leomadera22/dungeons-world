@@ -32,7 +32,7 @@ const painel=(p,{f,nu=40,nv=20,tom=()=>.45,esp=.006,fios=['cima','baixo','lado0'
  const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(P.flat(),3));g.setIndex(ix);g.computeVertexNormals();const n=g.attributes.normal,co=C('#fff'),pinta=cor??((u,v)=>tinta(tom(u,v),co));
  p[tipo](g,(x,y,z,q)=>{const i=ix[q];return pinta((i/W|0)/nu,(i%W)/nv)});
  // avesso
- const Q=P.map((q,i)=>[q[0]-n.getX(i)*esp,q[1]-n.getY(i)*esp,q[2]-n.getZ(i)*esp]),g2=new T.BufferGeometry,i2=ix.slice();for(let i=0;i<i2.length;i+=3)[i2[i+1],i2[i+2]]=[i2[i+2],i2[i+1]];g2.setAttribute('position',new T.Float32BufferAttribute(Q.flat(),3));g2.setIndex(i2);g2.computeVertexNormals();p.pano(g2,dentro);
+ const Q=P.map((q,i)=>[q[0]-n.getX(i)*esp,q[1]-n.getY(i)*esp,q[2]-n.getZ(i)*esp]),g2=new T.BufferGeometry,i2=[],sal=n=>{const o=[];for(let i=0;i<n;i+=2)o.push(i);o.push(n);return o},A=sal(nu),D=sal(nv);for(let i=0;i<A.length-1;i++)for(let k=0;k<D.length-1;k++){const a=A[i]*W+D[k],b=A[i]*W+D[k+1],c=A[i+1]*W+D[k],d=A[i+1]*W+D[k+1];inv?i2.push(a,b,c,b,d,c):i2.push(a,c,b,b,c,d)}g2.setAttribute('position',new T.Float32BufferAttribute(Q.flat(),3));g2.setIndex(i2);g2.computeVertexNormals();p.forro(g2,dentro);
  const B={cima:[...Array(nu+1)].map((_,i)=>i*W),baixo:[...Array(nu+1)].map((_,i)=>i*W+nv),lado0:[...Array(W)].map((_,k)=>k),lado1:[...Array(W)].map((_,k)=>nu*W+k)};
  for(const b in B){const L=B[b],M=L.map(i=>P[i].map((x,q)=>(x+Q[i][q])/2));if(fios.includes(b))p.metal(tubo(M,r+esp*.32,Math.min(64,L.length-1),5),PRATA);else p.aco(tubo(M,esp*.52,Math.min(40,L.length-1),4),ACO.escuro)}};
 // fita sobre uma superfície: pts = [[x,y,largura]...], s(x,y) = z da superfície

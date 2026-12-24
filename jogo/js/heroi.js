@@ -5,7 +5,7 @@ import{V,C,clamp,lerp,suave,Peca,toon,contorno,halo,VEL_ATAQUE}from'./base.js';
 import{Tecido}from'./tecido.js';
 import{TRAJES}from'./trajes.js';
 import{Saia}from'./saia.js';
-import{arredonda}from'./malha.js';
+import{arredonda}from'./malha.js';import{alivia}from'./leve.js';
 import{fazArma}from'./armas.js';
 import{GOLPES,quadro,resolve}from'./golpes.js';
 import{Motor}from'./danca.js';
@@ -131,4 +131,4 @@ export const POSES={
  lumi:{rosto:{happy:.4},mE:.15,o:{hips:[8,0,0],spine:[4,0,0],chest:[-6,0,0],head:[-6,0,4],leftUpperArm:[-30,0,-38],leftLowerArm:[0,-30,0],rightUpperArm:[-30,0,38],rightLowerArm:[0,30,0],leftUpperLeg:[-34,0,2],leftLowerLeg:[72,0,0],rightUpperLeg:[-12,0,-2],rightLowerLeg:[52,0,0]}}};
 function posa(id,t,out,mostra){const P=POSES[id].o,s=Math.sin(t*1.7),s2=Math.sin(t*.9+1);for(const b of[...Object.keys(base)]){const e=P[b]||base[b];let[x,y,z]=e;if(b=='hips')y+=s2*1.2;if(b=='spine')z+=s2*.8;if(b=='head'){x+=s*.8;y+=Math.sin(t*.5)*3}if(b.endsWith('UpperArm')){z+=(b[0]=='l'?1:-1)*s*.9}(out[b]??=new T.Quaternion).setFromEuler(eu.set(x*G,y*G,z*G))}out.y=-.006+s*.0015-(id=='nyra'||id=='celina'||id=='morgana'?.004:0);if(id=='lumi')out.y=0;return out}
 /* ---------- criação ---------- */
-export async function fazHeroi(id){await carregaAnim();const b=await baixa(id),g=await new Promise((r,j)=>L.parse(b.slice(0),'',r,j)),v=g.userData.vrm;const h=new Heroi(id,v);if(id=='morgana'){let m;v.scene.traverse(o=>{if(o.isSkinnedMesh&&/Tops/.test([].concat(o.material)[0].name))m=o});h.raiz.updateMatrixWorld(true);h.panos.push(h.saia=new Saia(h,m));const ms=[];v.scene.traverse(o=>{if(o.isSkinnedMesh&&/Body_00_SKIN|Tops|Shoes/.test([].concat(o.material)[0].name))ms.push(o)});h.poligonos=ms.reduce((s,o)=>s+arredonda(o),0)}TRAJES[id]?.(h);return h}
+export async function fazHeroi(id){await carregaAnim();const b=await baixa(id),g=await new Promise((r,j)=>L.parse(b.slice(0),'',r,j)),v=g.userData.vrm;const h=new Heroi(id,v);if(id=='morgana'){let m;v.scene.traverse(o=>{if(o.isSkinnedMesh&&/Tops/.test([].concat(o.material)[0].name))m=o});h.raiz.updateMatrixWorld(true);h.panos.push(h.saia=new Saia(h,m));const ms=[];v.scene.traverse(o=>{if(o.isSkinnedMesh&&/Body_00_SKIN|Tops|Shoes/.test([].concat(o.material)[0].name))ms.push(o)});h.poligonos=ms.reduce((s,o)=>s+arredonda(o),0)}TRAJES[id]?.(h);alivia(h);return h}
